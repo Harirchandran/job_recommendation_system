@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card mb-2 animate-fade-in"
+    style="display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <h1>Company Dashboard</h1>
+        <p style="margin-bottom: 0;">Manage your job postings and view applicants.</p>
+    </div>
+    <div style="display: flex; gap: 1rem;">
+        <a href="{% url 'shortlisted_candidates' %}" class="btn btn-outline">View Shortlisted</a>
+        <a href="{% url 'post_job' %}" class="btn btn-primary">Post New Job</a>
+    </div>
+</div>
+
+<h3 class="mb-1">Your Posted Jobs</h3>
+<div class="grid grid-cols-2">
+    {% for job in jobs %}
+    <div class="glass-card animate-fade-in" style="position: relative;">
+        <h4>{{ job.title }}</h4>
+        <p style="font-size: 0.9rem; margin-bottom: 1.5rem;">Posted on: {{ job.last_date }} (Deadline)</p>
+
+        <div style="display: flex; gap: 0.5rem; justify-content: space-between;">
+            <a href="{% url 'view_applicants' job.jid %}" class="btn btn-outline" style="flex: 2; text-align: center;">
+                Applicants
+            </a>
+            <a href="{% url 'edit_job' job.jid %}" class="btn btn-primary" style="flex: 1; text-align: center;">
+                Edit
+            </a>
+            <form action="{% url 'delete_job' job.jid %}" method="POST" style="flex: 1;"
+                onsubmit="return confirm('Are you sure you want to delete this job?');">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline"
+                    style="width: 100%; border-color: #FF4757; color: #FF4757;">Delete</button>
+            </form>
+        </div>
+    </div>
+    {% empty %}
+    <div class="glass-card" style="grid-column: 1 / -1; text-align: center;">
+        <p>You haven't posted any jobs yet.</p>
+        <a href="{% url 'post_job' %}" class="btn btn-primary mt-1">Post Your First Job</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container" style="display: flex; justify-content: center; align-items: center; min-height: 80vh;">
+    <div class="glass-card animate-fade-in text-center" style="width: 100%; max-width: 500px; padding: 3rem;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+        <h2 style="color: var(--primary-color);">Registration Successful!</h2>
+        <p style="font-size: 1.1rem; opacity: 0.9; margin: 1.5rem 0;">
+            Review in Progress.
+        </p>
+        <p class="text-muted">
+            Your company account has been created and is currently pending approval by our administrators.
+            You will be able to log in once verified.
+        </p>
+        <a href="{% url 'index' %}" class="btn btn-outline mt-2">Return Home</a>
+    </div>
+</div>
+{% endblock %}

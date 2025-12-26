@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container" style="max-width: 600px; margin: 0 auto;">
+    <div class="glass-card animate-fade-in">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2>Submit Feedback</h2>
+            <a href="{% url 'candidate_dashboard' %}">← Back</a>
+        </div>
+
+        <p style="opacity: 0.8; margin-bottom: 1.5rem;">
+            Share your experience, suggestions, or report any issues. The admin team will review your feedback.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-content">
+                <div style="margin-bottom: 1rem;">
+                    <label for="id_subject"
+                        style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Subject</label>
+                    {{ form.subject }}
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label for="id_message"
+                        style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Message</label>
+                    {{ form.message }}
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Submit
+                Feedback</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

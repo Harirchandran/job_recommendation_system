@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-2 animate-fade-in">
+    <a href="{% url 'company_dashboard' %}"
+        style="display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+        ← Back to Dashboard
+    </a>
+    <h2>Applicants for: <span style="color: var(--primary-color);">{{ job.title }}</span></h2>
+</div>
+
+<div class="grid grid-cols-1">
+    {% for app in applications %}
+    <div class="glass-card animate-fade-in" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <!-- Left: Basic Info -->
+        <div>
+            <div style="display: flex; justify-content: space-between; align-items: start;">
+                <h3>{{ app.candidate.name }}</h3>
+                <span class="badge badge-success">Match: {{ app.match_percentage }}%</span>
+            </div>
+
+            <p><strong>Contact:</strong> {{ app.candidate.email }} | {{ app.candidate.phone }}</p>
+            <div style="margin: 1rem 0;">
+                <strong>Extracted Skills:</strong>
+                <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 0.5rem;">{{ app.candidate.extracted_skills }}</p>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem;">
+                <a href="{{ app.candidate.resume.url }}" target="_blank" class="btn btn-outline"
+                    style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                    Download Resume
+                </a>
+
+                {% if app.status == 'Shortlisted' %}
+                <span class="badge badge-success">Shortlisted</span>
+                {% elif app.status == 'Rejected' %}
+                <span class="badge badge-warning">Rejected</span>
+                {% else %}
+                <a href="{% url 'update_application_status' app.aid 'Shortlisted' %}" class="btn btn-primary"
+                    style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                    Shortlist
+                </a>
+                <a href="{% url 'update_application_status' app.aid 'Rejected' %}" class="btn btn-outline"
+                    style="padding: 0.5rem 1rem; font-size: 0.9rem; border-color: #FF4757; color: #FF4757;"
+                    onclick="return confirm('Are you sure you want to reject this candidate?');">
+                    Reject
+                </a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Right: Personality Analysis -->
+        <div style="border-left: 1px solid var(--glass-border); padding-left: 2rem;">
+            <h4 style="margin-bottom: 1rem;">Personality Profile (Big Five)</h4>
+
+            {% for trait, score in app.personality_score.items %}
+            <div style="margin-bottom: 0.8rem;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.3rem;">
+                    <span style="text-transform: capitalize;">{{ trait }}</span>
+                    <span>{{ score }}/5</span>
+                </div>
+                <div style="width: 100%; background: rgba(255,255,255,0.1); border-radius: 10px; height: 8px;">
+                    <div
+                        style="width: {% widthratio score 1 20 %}%; background: var(--secondary-color); height: 100%; border-radius: 10px;">
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% empty %}
+    <div class="glass-card text-center">
+        <p>No applicants yet for this position.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

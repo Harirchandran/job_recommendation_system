@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-card mb-2 animate-fade-in">
+    <h2>Shortlisted Candidates</h2>
+    <p>Candidates you have marked as potential hires.</p>
+    <a href="{% url 'company_dashboard' %}" class="btn-outline">← Back to Dashboard</a>
+</div>
+
+<div class="grid grid-cols-2">
+    {% for app in applications %}
+    <div class="glass-card animate-fade-in">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+                <h3>{{ app.candidate.name }}</h3>
+                <span class="badge badge-success">Match: {{ app.match_percentage }}%</span>
+                <p class="mt-1" style="font-size: 0.9rem;">
+                    <strong>Job:</strong> {{ app.job.title }}<br>
+                    <strong>Email:</strong> {{ app.candidate.email }}<br>
+                    <strong>Phone:</strong> {{ app.candidate.phone|default:"N/A" }}
+                </p>
+                <p style="font-size: 0.9rem;">
+                    <strong>Skills:</strong> {{ app.candidate.extracted_skills|truncatechars:50 }}
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-1" style="display: flex; gap: 0.5rem;">
+            <a href="mailto:{{ app.candidate.email }}" class="btn btn-primary" style="font-size: 0.9rem;">Contact</a>
+            <!-- Option to Reject if changed mind -->
+            <a href="{% url 'update_application_status' app.aid 'Rejected' %}" class="btn btn-outline"
+                style="font-size: 0.9rem; border-color: #FF4757; color: #FF4757;"
+                onclick="return confirm('Remove from shortlist?');">
+                Remove
+            </a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="glass-card" style="grid-column: 1 / -1; text-align: center;">
+        <p>No candidates shortlisted yet.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

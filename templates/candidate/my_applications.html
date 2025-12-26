@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass-card mb-2 animate-fade-in"
+    style="display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <h1>My Applications</h1>
+        <p style="margin-bottom: 0;">Track the status of your job applications.</p>
+    </div>
+    <a href="{% url 'candidate_dashboard' %}" class="btn btn-outline">Back to Dashboard</a>
+</div>
+
+<div class="glass-card animate-fade-in">
+    {% if applications %}
+    <table style="width: 100%; border-collapse: collapse; color: white;">
+        <thead>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <th style="padding: 1rem;">Job Title</th>
+                <th style="padding: 1rem;">Company</th>
+                <th style="padding: 1rem;">Applied On</th>
+                <th style="padding: 1rem;">Status</th>
+                <th style="padding: 1rem;">Match Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                <td style="padding: 1rem; font-weight: 600;">{{ app.job.title }}</td>
+                <td style="padding: 1rem;">{{ app.job.company.name }}</td>
+                <td style="padding: 1rem;">{{ app.applied_at|date:"M d, Y" }}</td>
+                <td style="padding: 1rem;">
+                    <span class="badge badge-success">{{ app.status }}</span>
+                </td>
+                <td style="padding: 1rem;">
+                    <span style="color: #00FF7F;">{{ app.match_percentage }}%</span>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div style="text-align: center; padding: 2rem;">
+        <p>You haven't applied to any jobs yet.</p>
+        <a href="{% url 'candidate_dashboard' %}" class="btn btn-primary mt-1">Browse Jobs</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

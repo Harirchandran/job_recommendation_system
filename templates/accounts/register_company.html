@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container" style="display: flex; justify-content: center; padding: 2rem 0;">
+    <div class="glass-card animate-fade-in" style="width: 100%; max-width: 600px;">
+        <h2 class="text-center mb-2">Register Company</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-content">
+                {{ form.as_p }}
+            </div>
+            <button type="submit" class="btn btn-primary mt-1" style="width: 100%;">Create Account</button>
+        </form>
+        <p class="text-center mt-2" style="font-size: 0.9rem;">
+            Already have an account? <a href="{% url 'login' %}">Log In</a>
+        </p>
+    </div>
+</div>
+
+<style>
+    /* Reusing the same styles for consistency */
+    .form-content p {
+        margin-bottom: 1rem;
+    }
+
+    .form-content input[type="text"],
+    .form-content input[type="password"],
+    .form-content input[type="email"],
+    .form-content input[type="url"] {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        color: white;
+        margin-top: 0.5rem;
+    }
+
+    .form-content label {
+        color: #B0B0C0;
+        font-weight: 500;
+    }
+</style>
+{% endblock %}

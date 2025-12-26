@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container" style="max-width: 600px; margin: 0 auto;">
+    <div class="glass-card animate-fade-in">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2>Resume Management</h2>
+            <a href="{% url 'candidate_dashboard' %}">← Back</a>
+        </div>
+
+        {% if candidate.resume %}
+        <div
+            style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; text-align: center; margin-bottom: 1rem;">
+            <p>Current File: <strong>{{ candidate.resume.name }}</strong></p>
+            <a href="{{ candidate.resume.url }}" target="_blank" class="btn btn-outline"
+                style="display: inline-block; margin-bottom: 1rem;">Download / View</a>
+
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="delete" value="true">
+                <button type="submit" class="btn btn-primary"
+                    style="background: #e73827; border: none; width: 100%;">Remove Resume</button>
+                <small class="text-muted d-block mt-1">Removing resume will clear extracted skills.</small>
+            </form>
+        </div>
+
+        <!-- Extracted Skills Display -->
+        <div style="background: rgba(0,255,127,0.1); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+            <h4 style="margin-bottom: 0.5rem; color: #00FF7F;">📊 Extracted Skills</h4>
+            {% if candidate.extracted_skills %}
+            <p style="margin-bottom: 0.5rem;"><strong>{{ skill_count }} skills found:</strong></p>
+            <p style="font-size: 0.9rem; word-wrap: break-word;">{{ candidate.extracted_skills }}</p>
+            {% else %}
+            <p style="color: #ffa500;">⚠️ No skills extracted. The parser couldn't find skills in your resume.</p>
+            <p style="font-size: 0.85rem;">Tip: Make sure your resume has a clear "Skills" section with keywords like
+                Python, Django, JavaScript, etc.</p>
+            {% endif %}
+        </div>
+        {% else %}
+        <div class="text-center mb-2">
+            <p>You do not have a resume uploaded.</p>
+            <p class="text-muted">Upload one to get personalized job recommendations.</p>
+        </div>
+        {% endif %}
+
+        {% if not candidate.resume %}
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-content">
+                {{ form.as_p }}
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Upload Resume</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    .form-content input[type="file"] {
+        width: 100%;
+        padding: 0.8rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px dashed rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+        color: white;
+    }
+</style>
+{% endblock %}

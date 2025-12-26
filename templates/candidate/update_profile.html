@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container" style="max-width: 800px; margin: 0 auto;">
+    <div class="glass-card animate-fade-in">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2>Edit Profile</h2>
+            <a href="{% url 'candidate_dashboard' %}">← Back</a>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-grid">
+                {{ form.as_p }}
+            </div>
+            <div class="mt-2 text-center">
+                <button type="submit" class="btn btn-primary" style="padding: 0.8rem 3rem;">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .form-grid p {
+        margin-bottom: 1rem;
+    }
+
+    .form-grid label {
+        display: block;
+        margin-bottom: 0.3rem;
+        color: #B0B0C0;
+    }
+
+    .form-grid input,
+    .form-grid textarea {
+        width: 100%;
+        padding: 0.6rem 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+        color: white;
+    }
+
+    .form-grid textarea {
+        resize: vertical;
+    }
+</style>
+{% endblock %}

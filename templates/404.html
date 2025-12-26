@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="text-align: center; padding: 4rem 1rem;">
+    <h1
+        style="font-size: 6rem; font-weight: 800; background: linear-gradient(to right, #FF416C, #FF4B2B); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        404
+    </h1>
+    <h2 style="margin-bottom: 2rem;">Page Not Found</h2>
+    <p style="color: #B0B0C0; max-width: 500px; margin: 0 auto 2rem auto;">
+        The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
+    </p>
+    <a href="{% url 'index' %}" class="btn btn-primary" style="padding: 1rem 2rem;">Go Back Home</a>
+</div>
+{% endblock %}

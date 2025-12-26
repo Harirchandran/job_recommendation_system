@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Recommendation System</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+    {% load static %}
+    <link href="{% static 'css/styles.css' %}" rel="stylesheet">
+    <link href="{% static 'css/modal.css' %}" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            {% if user.is_authenticated %}
+            <a class="logo" href="{% url 'smart_redirect' %}">JobMatch.ai <span
+                    style="font-size: 0.8rem; opacity: 0.7; font-weight: normal;">| {{ user.utype|title }}</span></a>
+            {% else %}
+            <a class="logo" href="{% url 'index' %}">JobMatch.ai</a>
+            {% endif %}
+
+            <div class="hamburger" onclick="toggleMenu()">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+
+            <ul class="nav-links">
+                {% if user.is_authenticated %}
+                <!-- Role-Based Menu -->
+                {% if user.utype == 'company' %}
+                <li><a href="{% url 'company_dashboard' %}" class="nav-item">My Jobs</a></li>
+                <li><a href="{% url 'post_job' %}" class="nav-item">Post New +</a></li>
+                {% elif user.utype == 'candidate' %}
+                <li><a href="{% url 'candidate_dashboard' %}" class="nav-item">Browse Jobs</a></li>
+                {% endif %}
+
+                <li style="margin-left: 1rem;">
+                    <a href="javascript:void(0)" class="btn-outline"
+                        style="padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.9rem;"
+                        onclick="openLogoutModal()">
+                        Logout ({{ user.username }})
+                    </a>
+                </li>
+                {% else %}
+                <li><a href="{% url 'login' %}" class="nav-item">Log In</a></li>
+                <li class="dropdown">
+                    <a href="#" class="btn btn-primary" style="padding: 0.5rem 1.2rem;">Get Started ▾</a>
+                    <div class="dropdown-content">
+                        <a href="{% url 'register_candidate' %}">As Job Seeker</a>
+                        <a href="{% url 'register_company' %}">As Employer</a>
+                    </div>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container mt-2">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <div id="logoutModal" class="modal-overlay">
+        <div class="glass-modal">
+            <h3>Confirm Logout</h3>
+            <p style="margin-top: 10px; margin-bottom: 20px;">Are you sure you want to log out?</p>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeLogoutModal()">Cancel</button>
+                <a href="{% url 'logout' %}" class="btn-danger" style="text-decoration: none;">Yes, Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container">
+        {% if messages %}
+        {% for message in messages %}
+        <div class="toast {{ message.tags }}">
+            <span class="toast-close" onclick="this.parentElement.style.display='none'">&times;</span>
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+    </div>
+
+    <!-- Auto Dismiss Toasts Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // ... existing toast code ...
+        });
+
+        function openLogoutModal() {
+            const modal = document.getElementById('logoutModal');
+            modal.style.display = 'flex';
+            // Force reflow for transition
+            setTimeout(() => modal.classList.add('active'), 10);
+        }
+
+        function closeLogoutModal() {
+            const modal = document.getElementById('logoutModal');
+            modal.classList.remove('active');
+            setTimeout(() => modal.style.display = 'none', 300);
+        }
+
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>

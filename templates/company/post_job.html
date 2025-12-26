@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container" style="display: flex; justify-content: center; padding: 2rem 0;">
+    <div class="glass-card animate-fade-in" style="width: 100%; max-width: 600px;">
+        <h2 class="text-center mb-2">Post a New Vacancy</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-content">
+                {{ form.as_p }}
+            </div>
+            <button type="submit" class="btn btn-primary mt-1" style="width: 100%;">Post Job</button>
+        </form>
+    </div>
+</div>
+
+<style>
+    .form-content p {
+        margin-bottom: 1rem;
+    }
+
+    .form-content input[type="text"],
+    .form-content textarea,
+    .form-content input[type="date"],
+    .form-content input[type="number"] {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        color: white;
+        margin-top: 0.5rem;
+    }
+
+    .form-content textarea {
+        min-height: 100px;
+    }
+
+    .form-content label {
+        color: #B0B0C0;
+        font-weight: 500;
+    }
+</style>
+{% endblock %}

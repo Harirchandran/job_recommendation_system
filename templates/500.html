@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="text-align: center; padding: 4rem 1rem;">
+    <h1
+        style="font-size: 6rem; font-weight: 800; background: linear-gradient(to right, #f85032, #e73827); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+        500
+    </h1>
+    <h2 style="margin-bottom: 2rem;">Internal Server Error</h2>
+    <p style="color: #B0B0C0; max-width: 500px; margin: 0 auto 2rem auto;">
+        Oops! Something went wrong on our end. Please try again later.
+    </p>
+    <a href="{% url 'index' %}" class="btn btn-outline" style="padding: 1rem 2rem;">Go Back Home</a>
+</div>
+{% endblock %}

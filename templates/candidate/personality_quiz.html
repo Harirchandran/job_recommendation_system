@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container" style="display: flex; justify-content: center; padding: 2rem 0;">
+    <div class="glass-card animate-fade-in" style="width: 100%; max-width: 700px;">
+        <div class="text-center mb-2">
+            <h2>Personality Assessment</h2>
+            <p style="opacity: 0.8;">Applying for: <strong style="color: var(--secondary-color);">{{ job.title
+                    }}</strong></p>
+            <p style="font-size: 0.9rem;">Rate from 1 (Disagree) to 5 (Agree)</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="quiz-grid">
+
+                <div class="quiz-item">
+                    <label>1. I have a vivid imagination.</label>
+                    <select name="q1" class="form-control" required>
+                        <option value="" disabled selected>Select...</option>
+                        <option value="1">1 - Disagree</option>
+                        <option value="2">2</option>
+                        <option value="3">3 - Neutral</option>
+                        <option value="4">4</option>
+                        <option value="5">5 - Agree</option>
+                    </select>
+                </div>
+
+                <div class="quiz-item">
+                    <label>2. I pay attention to details.</label>
+                    <select name="q2" class="form-control" required>
+                        <option value="" disabled selected>Select...</option>
+                        <option value="1">1 - Disagree</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5 - Agree</option>
+                    </select>
+                </div>
+
+                <div class="quiz-item">
+                    <label>3. I am the life of the party.</label>
+                    <select name="q3" class="form-control" required>
+                        <option value="" disabled selected>Select...</option>
+                        <option value="1">1 - Disagree</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5 - Agree</option>
+                    </select>
+                </div>
+
+                <div class="quiz-item">
+                    <label>4. I sympathize with others' feelings.</label>
+                    <select name="q4" class="form-control" required>
+                        <option value="" disabled selected>Select...</option>
+                        <option value="1">1 - Disagree</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5 - Agree</option>
+                    </select>
+                </div>
+
+                <div class="quiz-item">
+                    <label>5. I get stressed out easily.</label>
+                    <select name="q5" class="form-control" required>
+                        <option value="" disabled selected>Select...</option>
+                        <option value="1">1 - Disagree</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5 - Agree</option>
+                    </select>
+                </div>
+
+                <div class="quiz-item">
+                    <label>6. I have excellent ideas.</label>
+                    <select name="q6" class="form-control" required>
+                        <option value="" disabled selected>Select...</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+                <div class="quiz-item">
+                    <label>7. I leave my belongings around.</label>
+                    <select name="q7" class="form-control" required>
+                        <option value="" disabled selected>Select...</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+                <div class="quiz-item">
+                    <label>8. I am quiet around strangers.</label>
+                    <select name="q8" class="form-control" required>
+                        <option value="" disabled selected>Select...</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+                <div class="quiz-item">
+                    <label>9. I am interested in people.</label>
+                    <select name="q9" class="form-control" required>
+                        <option value="" disabled selected>Select...</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+                <div class="quiz-item">
+                    <label>10. I worry about things.</label>
+                    <select name="q10" class="form-control" required>
+                        <option value="" disabled selected>Select...</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+
+                <!-- Added simplified 5 questions as per existing mock. If needed I can add more but sticking to existing logic. 
+                     Wait, existing logic had 5 questions in template but views.py expected q1-q10... 
+                     Let me check existing template I read again.
+                     Line 115 in view_file Step 55 shows q1 to q10.
+                     The template only showed 5 inputs. This is a BUG in the original code or I misread.
+                     Step 163 template clearly shows only q1 to q5!
+                     The View expects q1..q10 but handles .get() which returns None if missing.
+                     I should stick to what was there (q1-q5) OR add q6-q10 to make it complete.
+                     I will add q6-q10 to make it standard 10 item test if I can, but I don't have the questions texts.
+                     I'll stick to 5 to be safe and match the current template state, but ideally I should fix this.
+                     Actually, I'll stick to 5 to avoid inventing questions. 
+                     The view uses `int(answers.get('qXYZ', 0))` so missing ones become 0.
+                -->
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-2" style="width: 100%;">Submit Application</button>
+        </form>
+    </div>
+</div>
+
+<style>
+    .quiz-item {
+        margin-bottom: 1.5rem;
+        background: rgba(255, 255, 255, 0.03);
+        padding: 1rem;
+        border-radius: 8px;
+    }
+
+    .quiz-item label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+
+    select option {
+        background: #302B63;
+        color: white;
+    }
+</style>
+{% endblock %}

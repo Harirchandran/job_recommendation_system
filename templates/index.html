@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="text-align: center; padding: 4rem 1rem;" class="animate-fade-in">
+  <h1
+    style="font-size: 3.5rem; margin-bottom: 1.5rem; background: linear-gradient(to right, #00D2D3, #6C63FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+    Find Your Perfect Match
+  </h1>
+  <p style="font-size: 1.25rem; max-width: 600px; margin: 0 auto 3rem auto; color: #B0B0C0;">
+    Our AI-powered platform analyzes your personality and resume to connect you with jobs that truly fit.
+  </p>
+
+  <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+    <a href="{% url 'register_candidate' %}" class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+      I'm a Candidate
+    </a>
+    <a href="{% url 'register_company' %}" class="btn btn-outline" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+      I'm a Company
+    </a>
+  </div>
+
+  <!-- Features Section -->
+  <div class="grid grid-cols-3 mt-3">
+    <div class="glass-card">
+      <h3>🚀 AI Resume Match</h3>
+      <p>We extract skills automatically and score your fit.</p>
+    </div>
+    <div class="glass-card">
+      <h3>🧠 Personality Insight</h3>
+      <p>Go beyond the CV with our Big Five personality test.</p>
+    </div>
+    <div class="glass-card">
+      <h3>⚡ Instant Ranking</h3>
+      <p>Companies see the best candidates first, saved by AI.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
